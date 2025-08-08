@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time IoT Sensor Dashboard</title>
+  <!-- Google Fonts: Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #c9e7ff 0%, #e0e7ff 100%);
+      font-family: 'Outfit', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .container {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .header {
+      margin-top: 40px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1a237e;
+      margin-bottom: 0.2em;
+    }
+    .header p {
+      font-size: 1.1rem;
+      color: #333;
+      margin-top: 0;
+      margin-bottom: 0.5em;
+    }
+    .cards {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 28px 32px;
+      min-width: 260px;
+      max-width: 320px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      transform: scale(1.02);
+    }
+    .qr-label {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #223a5e;
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .qr-img {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 10px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e3e3e3;
+      object-fit: contain;
+    }
+    .creator-name {
+      font-size: 1rem;
+      color: #333;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .sensor-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1976d2;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .sensor-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #263238;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .sensor-label {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 2px;
+      text-align: center;
+    }
+    .last-updated {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .linkedin-btn {
+      margin-top: 12px;
+      padding: 10px 22px;
+      background: #e3f0ff;
+      color: #1565c0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.08);
+      transition: background 0.2s, color 0.2s, transform 0.18s;
+      outline: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .linkedin-btn:hover, .linkedin-btn:focus {
+      background: #1565c0;
+      color: #fff;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .refresh-btn {
+      margin-top: 15px;
+      background-color: #eef1f5;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 500;
+      color: #2c3e50;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.08);
+    }
+    .refresh-btn:hover {
+      background-color: #d0d6de;
+      color: #2c3e50;
+      transform: scale(1.05);
+      box-shadow: 0 0 0 3px #b3c6e6, 0 2px 8px 0 rgba(31, 38, 135, 0.12);
+    }
+    @media (max-width: 900px) {
+      .cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      .card {
+        min-width: 220px;
+        max-width: 95vw;
+        padding: 20px 10px;
+      }
+      .linkedin-btn {
+        width: 90%;
+        font-size: 1rem;
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📡 Real-Time IoT Sensor Dashboard</h1>
+      <p>by Adhyan Rajiv Gupta</p>
+      <div style="width:100%;text-align:center;margin-top:8px;margin-bottom:0.5em;font-size:1.08rem;color:#333;opacity:0.85;letter-spacing:0.01em;">
+        🧠 This dashboard displays real-time temperature and humidity data via ESP32 + DHT11 sensor.
+      </div>
+    </div>
+    <div class="cards">
+      <!-- Left Card: Creator QR -->
+      <div class="card">
+        <div class="qr-label">🔍 Scan to Know the Creator</div>
+        <a href="https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/" target="_blank">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/" alt="Creator QR" />
+        </a>
+        <div class="creator-name">Adhyan Rajiv Gupta</div>
+        <a class="linkedin-btn" href="https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/" target="_blank">🔗 View Creator Profile</a>
+      </div>
+      <!-- Center Card: Sensor Data -->
+      <div class="card" id="sensor-card">
+        <div class="sensor-title">Temperature: <span id="temp">--.-</span>°C</div>
+        <div class="sensor-title">Humidity: <span id="humidity">--</span>%</div>
+        <div style="font-size:12px;color:#888;margin-bottom:2px;text-align:center;">📡 Data from ESP32 + DHT11</div>
+        <div class="last-updated">Last updated: <span id="last-updated">--:--:--</span></div>
+        <button class="refresh-btn" onclick="location.reload()">🔄 Refresh Data</button>
+      </div>
+      <!-- Right Card: Project QR -->
+      <div class="card">
+        <div class="qr-label">📝 Click to Know More About This Project</div>
+        <a href="https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/details/projects/" target="_blank">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/details/projects/" alt="Project QR" />
+        </a>
+        <a class="linkedin-btn" href="https://www.linkedin.com/in/adhyan-rajiv-gupta-3b610b33a/details/projects/" target="_blank">📄 View Project Details</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Placeholder API endpoint for ESP32/Flask backend
+    const API_URL = 'http://localhost:5050/api/sensor'; // Changed to match backend port
+
+  </script>
+  <!-- MQTT client for live ESP32 data -->
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script>
+  // CONFIG: use the same topic your ESP32 publishes to.
+  const MQTT_BROKER = 'wss://broker.emqx.io:8084/mqtt';
+  const MQTT_TOPIC  = 'esp32/dht11/data'; // <- if you changed Arduino to 'esp32/data', use that
+
+  const client = mqtt.connect(MQTT_BROKER, {
+    clientId: 'web_' + Math.random().toString(16).substr(2, 8),
+    connectTimeout: 4000
+  });
+
+  client.on('connect', () => {
+    console.log('✅ MQTT WS connected');
+    client.subscribe(MQTT_TOPIC, (err) => {
+      if (err) console.error('❌ subscribe error', err);
+      else console.log('📡 Subscribed to', MQTT_TOPIC);
+    });
+  });
+
+  client.on('message', (topic, message) => {
+    // Accept both payload formats:
+    // {"temperature":29.5,"humidity":60.2}  OR  {"temp":29.5,"hum":60}
+    try {
+      const obj = JSON.parse(message.toString());
+      const temp = obj.temperature ?? obj.temp;
+      const hum  = obj.humidity    ?? obj.hum;
+
+      if (temp !== undefined) {
+        const tEl = document.getElementById('temp');
+        if (tEl) tEl.textContent = parseFloat(temp).toFixed(1);
+      }
+      if (hum !== undefined) {
+        const hEl = document.getElementById('humidity');
+        if (hEl) hEl.textContent = parseInt(hum);
+      }
+      const now = new Date().toLocaleTimeString();
+      const lu = document.getElementById('last-updated');
+      if (lu) lu.textContent = now;
+      console.log('📥', topic, obj);
+    } catch (e) {
+      console.error('JSON parse error:', e, message.toString());
+    }
+  });
+
+  client.on('error', (err) => {
+    console.error('MQTT error', err);
+  });
+
+  client.on('close', () => console.log('MQTT connection closed'));
+</script>
+</body>
+</html> 
